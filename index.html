@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Two Rivers Agri Group — Premium Agricultural Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-900: #0a2614;
+    --green-800: #143d20;
+    --green-700: #1e5a2e;
+    --green-600: #2a7a3e;
+    --green-500: #3a9a52;
+    --green-400: #5ab56e;
+    --green-300: #85cd97;
+    --green-200: #b8e5c4;
+    --green-100: #dff3e5;
+    --green-50:  #f2faf5;
+    --gold-700: #7a5a10;
+    --gold-500: #b88a28;
+    --gold-400: #d4aa45;
+    --gold-300: #e8cc7a;
+    --gold-100: #faf3dd;
+    --cream: #faf8f3;
+    --off-white: #f6f4ef;
+    --text-dark: #111810;
+    --text-mid: #3a4038;
+    --text-muted: #6b7068;
+    --border-light: rgba(26,60,32,0.12);
+    --shadow-sm: 0 2px 12px rgba(10,38,20,0.08);
+    --shadow-md: 0 8px 32px rgba(10,38,20,0.12);
+    --shadow-lg: 0 20px 60px rgba(10,38,20,0.15);
+    --radius: 4px;
+    --radius-lg: 10px;
+    --transition: 0.25s ease;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-light);
+    transition: box-shadow var(--transition);
+  }
+  nav.scrolled { box-shadow: var(--shadow-sm); }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: var(--green-800);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-logo-text strong {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 600;
+    color: var(--green-800);
+    letter-spacing: 0.01em;
+  }
+  .nav-logo-text span {
+    font-size: 10px; font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    transition: background var(--transition), color var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { background: var(--green-100); color: var(--green-700); }
+  .nav-links a.active { color: var(--green-700); font-weight: 600; }
+  .btn-nav {
+    background: var(--green-800) !important;
+    color: #fff !important;
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em !important;
+    border-radius: var(--radius) !important;
+    transition: background var(--transition) !important;
+  }
+  .btn-nav:hover { background: var(--green-700) !important; }
+  .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--text-dark); margin: 4px 0; border-radius: 2px; transition: all var(--transition); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+    background: var(--green-900);
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 70% 50%, rgba(42,122,62,0.22) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0, rgba(255,255,255,0.018) 1px, transparent 0, transparent 50%);
+    background-size: auto, 40px 40px;
+  }
+  .hero-lines {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 50%;
+    overflow: hidden; opacity: 0.06;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, #fff 0, #fff 1px, transparent 0, transparent 60px);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px; font-weight: 500;
+    color: var(--green-200);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; background: var(--green-400); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--green-300); font-style: italic; }
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-500);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 600;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--green-400); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 500;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); color: #fff; }
+
+  .hero-stats {
+    position: absolute; bottom: 40px; left: 5vw; right: 5vw;
+    display: flex; gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px;
+    z-index: 2;
+  }
+  .hero-stat {
+    flex: 1; padding: 0 32px 0 0;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat:first-child { padding-left: 0; }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 600;
+    color: #fff; line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; font-weight: 400;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { padding: 96px 5vw; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600;
+    color: var(--green-600);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--green-500); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 16px; font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-top: 14px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+    border: 2px solid var(--green-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .service-card {
+    background: #fff;
+    padding: 36px 32px;
+    transition: background var(--transition);
+    cursor: default;
+    position: relative;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 32px; right: 32px;
+    height: 2px;
+    background: var(--green-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: var(--green-50); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--green-100);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--green-700); stroke-width: 1.8; }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    color: var(--green-600);
+    text-decoration: none;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-top: 18px;
+    transition: gap var(--transition);
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* PRODUCTS */
+  .products { background: var(--cream); }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 24px; flex-wrap: wrap; }
+  .product-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: var(--font-body);
+    font-size: 13px; font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border-light);
+    background: #fff;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--green-800);
+    color: #fff;
+    border-color: var(--green-800);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .product-card.hidden { display: none; }
+  .product-card-img {
+    height: 190px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,80,32,.06) 0%, transparent 60%);
+  }
+  .cat-meat .product-card-img { background: #fdf2ee; }
+  .cat-agri .product-card-img { background: #eef7f0; }
+  .cat-dairy .product-card-img { background: #eef3fb; }
+  .product-card-body { padding: 22px 24px 24px; }
+  .product-cat-badge {
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .cat-meat .product-cat-badge { background: #fde8df; color: #8b3318; }
+  .cat-agri .product-cat-badge { background: var(--green-100); color: var(--green-700); }
+  .cat-dairy .product-cat-badge { background: #deeeff; color: #1a4a7a; }
+  .product-card-body h4 {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .product-card-body p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .product-card-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-light);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .product-price { font-size: 13px; color: var(--text-muted); }
+  .product-price strong { color: var(--green-700); font-weight: 600; font-size: 14px; }
+  .btn-order-card {
+    font-family: var(--font-body);
+    font-size: 12px; font-weight: 600;
+    padding: 8px 16px;
+    background: var(--green-800);
+    color: #fff;
+    border: none; border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition);
+    letter-spacing: 0.03em;
+  }
+  .btn-order-card:hover { background: var(--green-600); }
+
+  /* LOGISTICS */
+  .logistics { background: var(--green-900); color: #fff; }
+  .logistics .section-tag { color: var(--green-300); }
+  .logistics .section-tag::before { background: var(--green-400); }
+  .logistics .section-title { color: #fff; }
+  .logistics .section-sub { color: rgba(255,255,255,0.55); }
+  .logistics-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 64px; align-items: start; }
+  .logistics-features { display: flex; flex-direction: column; gap: 28px; }
+  .logistics-feature { display: flex; gap: 20px; }
+  .logistics-feature-icon {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logistics-feature-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--green-300); stroke-width: 1.8; }
+  .logistics-feature-text h4 {
+    font-size: 15px; font-weight: 600;
+    color: #fff; margin-bottom: 6px;
+  }
+  .logistics-feature-text p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .logistics-tracker {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .tracker-header { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+  .tracker-shipment { margin-bottom: 28px; }
+  .tracker-ship-id { font-size: 11px; color: var(--green-300); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .tracker-ship-name { font-size: 16px; font-weight: 600; color: #fff; margin: 4px 0 16px; }
+  .tracker-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .tracker-step { display: flex; gap: 14px; padding-bottom: 18px; position: relative; }
+  .tracker-step:last-child { padding-bottom: 0; }
+  .tracker-step-dot { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+  .tracker-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .tracker-dot.done { background: var(--green-400); }
+  .tracker-dot.active { background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.15); }
+  .tracker-dot.pending { background: rgba(255,255,255,0.2); }
+  .tracker-line { flex: 1; width: 2px; background: rgba(255,255,255,0.1); margin: 3px 0; }
+  .tracker-step:last-child .tracker-line { display: none; }
+  .tracker-step-info { padding-top: 0; }
+  .tracker-step-label { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.75); }
+  .tracker-step-label.done { color: #fff; }
+  .tracker-step-date { font-size: 11px; color: rgba(255,255,255,.35); margin-top: 2px; }
+
+  /* EXPORT */
+  .export-section { background: var(--off-white); }
+  .export-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 64px; align-items: center; }
+  .export-map {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .export-map-title { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .export-regions { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; }
+  .export-region { display: flex; align-items: center; gap: 14px; }
+  .export-region-bar-wrap { flex: 1; background: var(--green-100); height: 6px; border-radius: 100px; overflow: hidden; }
+  .export-region-bar { height: 100%; background: var(--green-600); border-radius: 100px; }
+  .export-region-label { font-size: 13px; color: var(--text-mid); min-width: 110px; }
+  .export-region-pct { font-size: 13px; font-weight: 600; color: var(--green-700); min-width: 36px; text-align: right; }
+  .export-features { display: flex; flex-direction: column; gap: 20px; }
+  .export-feat {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: box-shadow var(--transition);
+  }
+  .export-feat:hover { box-shadow: var(--shadow-sm); }
+  .export-feat-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--green-100);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .export-feat-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--green-700); stroke-width: 1.8; }
+  .export-feat h4 { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .export-feat p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  /* PROJECT MGMT */
+  .projects-section { background: var(--cream); }
+  .projects-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; margin-top: 64px; align-items: start; }
+  .projects-board {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .board-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .board-title { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+  .board-meta { font-size: 12px; color: var(--text-muted); }
+  .board-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .board-col { padding: 14px 12px; border-right: 1px solid var(--border-light); min-height: 280px; }
+  .board-col:last-child { border-right: none; }
+  .board-col-header {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border-light);
+    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .board-col-badge {
+    width: 18px; height: 18px;
+    border-radius: 100px;
+    font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .col-active .board-col-header { color: var(--gold-700); }
+  .col-active .board-col-badge { background: var(--gold-100); color: var(--gold-700); }
+  .col-review .board-col-header { color: #1a4a7a; }
+  .col-review .board-col-badge { background: #deeeff; color: #1a4a7a; }
+  .col-complete .board-col-header { color: var(--green-700); }
+  .col-complete .board-col-badge { background: var(--green-100); color: var(--green-700); }
+  .board-task {
+    background: var(--off-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .board-task-title { font-weight: 600; color: var(--text-dark); margin-bottom: 6px; line-height: 1.3; }
+  .board-task-meta { display: flex; justify-content: space-between; align-items: center; }
+  .board-task-tag {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .tag-meat { background: #fde8df; color: #8b3318; }
+  .tag-agri { background: var(--green-100); color: var(--green-700); }
+  .tag-dairy { background: #deeeff; color: #1a4a7a; }
+  .tag-export { background: var(--gold-100); color: var(--gold-700); }
+  .board-task-date { font-size: 10px; color: var(--text-muted); }
+  .projects-features { display: flex; flex-direction: column; gap: 14px; }
+  .proj-feature {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    transition: box-shadow var(--transition);
+  }
+  .proj-feature:hover { box-shadow: var(--shadow-sm); }
+  .proj-feature-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: var(--green-100);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .proj-feature-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--green-700); stroke-width: 1.8; }
+  .proj-feature h4 { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+  .proj-feature p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ORDER SECTION */
+  .order-section { background: var(--green-50); }
+  .order-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 64px; align-items: start; }
+  .order-info h3 {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+  .order-info p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; }
+  .order-steps { display: flex; flex-direction: column; gap: 16px; }
+  .order-step { display: flex; gap: 14px; align-items: flex-start; }
+  .order-step-num {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--green-800);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .order-step-text h5 { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+  .order-step-text p { font-size: 13px; color: var(--text-muted); }
+  .order-form-wrap {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .order-form-head {
+    background: var(--green-800);
+    padding: 20px 28px;
+    color: #fff;
+  }
+  .order-form-head h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+  .order-form-head p { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; }
+  .order-form { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.06em; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    background: var(--cream);
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-500);
+    box-shadow: 0 0 0 3px rgba(58,154,82,0.12);
+    background: #fff;
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 600;
+    padding: 14px;
+    background: var(--green-700);
+    color: #fff;
+    border: none; border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    letter-spacing: 0.03em;
+  }
+  .form-submit:hover { background: var(--green-600); transform: translateY(-1px); }
+  .form-submit:active { transform: translateY(0); }
+  .form-note { font-size: 11px; color: var(--text-muted); text-align: center; }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 28px;
+  }
+  .form-success-icon {
+    width: 56px; height: 56px;
+    background: var(--green-100);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .form-success-icon svg { width: 28px; height: 28px; fill: none; stroke: var(--green-600); stroke-width: 2; }
+  .form-success h3 { font-family: var(--font-display); font-size: 22px; color: var(--text-dark); margin-bottom: 8px; }
+  .form-success p { font-size: 14px; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-900);
+    color: rgba(255,255,255,0.6);
+    padding: 72px 5vw 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 16px; max-width: 300px; }
+  .footer-col h4 {
+    font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 14px; color: rgba(255,255,255,0.55);
+    text-decoration: none; padding: 4px 0;
+    transition: color var(--transition);
+  }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+    font-size: 13px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,.4); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,255,255,.8); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(10,38,20,0.55);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    width: 100%; max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+  .modal-head {
+    background: var(--green-800);
+    padding: 20px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #fff;
+  }
+  .modal-head h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    font-size: 22px; line-height: 1;
+    transition: color var(--transition);
+    padding: 4px;
+  }
+  .modal-close:hover { color: #fff; }
+  .modal-body { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .modal-product-info {
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex; gap: 14px; align-items: center;
+    margin-bottom: 4px;
+  }
+  .modal-product-emoji { font-size: 32px; }
+  .modal-product-name { font-size: 17px; font-weight: 600; color: var(--text-dark); }
+  .modal-product-cat { font-size: 12px; color: var(--text-muted); }
+
+  /* TOAST */
+  .toast {
+    display: none;
+    position: fixed; bottom: 32px; right: 32px;
+    background: var(--green-800);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    font-size: 14px; font-weight: 500;
+    box-shadow: var(--shadow-md);
+    z-index: 3000;
+    animation: toastIn 0.3s ease;
+  }
+  .toast.show { display: flex; align-items: center; gap: 10px; }
+  @keyframes toastIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .logistics-layout, .export-layout, .projects-layout, .order-layout, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .hero-stat { border: none; padding: 0; }
+    nav { padding: 0 4vw; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; gap: 0;
+      position: absolute; top: 72px; left: 0; right: 0;
+      background: rgba(250,248,243,0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 4vw;
+    }
+    .nav-hamburger { display: block; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 64px 4vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .board-cols { grid-template-columns: 1fr; }
+    .board-col { border-right: none; border-bottom: 1px solid var(--border-light); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 3 L4 8 L4 16 L12 21 L20 16 L20 8 Z"/><path d="M12 3 L12 21"/><path d="M4 8 L20 16"/><path d="M20 8 L4 16"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <strong>Two Rivers</strong>
+      <span>Agri Group</span>
+    </div>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="#services" class="active">Services</a>
+    <a href="#products">Products</a>
+    <a href="#logistics">Logistics</a>
+    <a href="#export">Export</a>
+    <a href="#projects">Projects</a>
+    <a href="#order" class="btn-nav">Place Order</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Established 2019 · Sydney, Australia
+    </div>
+    <h1>Premium <em>Agricultural</em> Trading &amp; Logistics</h1>
+    <p class="hero-sub">Two Rivers Agri Group delivers world-class meat, agricultural and dairy products to domestic and international markets — with end-to-end logistics, export management, and seamless order fulfilment.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Place an Order
+      </a>
+      <a href="#products" class="btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h8"/></svg>
+        View Products
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">150+</div>
+      <div class="hero-stat-label">Products Available</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">30+</div>
+      <div class="hero-stat-label">Export Destinations</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5★</div>
+      <div class="hero-stat-label">Compliance Rating</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">6+</div>
+      <div class="hero-stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-title">A Complete Agricultural<br>Trade Platform</h2>
+  <p class="section-sub">From sourcing to delivery, we handle every step of the supply chain with full industry compliance and complete traceability.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Domestic Supply</h3>
+      <p>Reliable supply of premium meat, agricultural and dairy products to Australian businesses with fast, refrigerated logistics.</p>
+      <a href="#products" class="service-link">Browse Products →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg>
+      </div>
+      <h3>Global Exporting</h3>
+      <p>End-to-end export management including documentation, phytosanitary compliance, customs clearance, and international freight.</p>
+      <a href="#export" class="service-link">Export Markets →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <h3>Logistics Network</h3>
+      <p>Live shipment tracking, cold-chain management, container booking and last-mile delivery across Australia and internationally.</p>
+      <a href="#logistics" class="service-link">Track Shipment →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      </div>
+      <h3>Quality Assurance</h3>
+      <p>All products conform to Australian export standards with full traceability, grading certification and industry accreditation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Project Management</h3>
+      <p>Dedicated contract management with milestone tracking, team coordination and real-time reporting dashboards for large orders.</p>
+      <a href="#projects" class="service-link">View Dashboard →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <h3>Pet Food &amp; Feedlot</h3>
+      <p>Specialised supply for the pet food and feedlot industries including MDM, offal, abomasums and trim to industry specifications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">Our Range</div>
+      <h2 class="section-title">Product Catalogue</h2>
+      <p class="section-sub">Australian-sourced products with full compliance certification.</p>
+    </div>
+    <div class="product-filters">
+      <button class="filter-btn active" data-filter="all">All Products</button>
+      <button class="filter-btn" data-filter="meat">Meat</button>
+      <button class="filter-btn" data-filter="agri">Agricultural</button>
+      <button class="filter-btn" data-filter="dairy">Dairy</button>
+    </div>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <!-- MEAT -->
+    <div class="product-card cat-meat" data-cat="meat">
+      <div class="product-card-img">🥩</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Meat</span>
+        <h4>Full Sets</h4>
+        <p>Complete carcass sets for processing facilities. Available chilled or frozen to export and domestic specifications.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">Request <strong>Quote</strong></div>
+        <button class="btn-order-card" onclick="openModal('Full Sets','Meat','🥩')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-meat" data-cat="meat">
+      <div class="product-card-img">🔪</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Meat</span>
+        <h4>Select Cuts</h4>
+        <p>Precision-cut primal and sub-primal beef selections for retail, hospitality and export customers.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">From <strong>$18/kg</strong></div>
+        <button class="btn-order-card" onclick="openModal('Select Cuts','Meat','🔪')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-meat" data-cat="meat">
+      <div class="product-card-img">🐄</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Meat</span>
+        <h4>Quarter Beef</h4>
+        <p>Forequarter and hindquarter beef in standard export presentation. Fully compliant with import country requirements.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">Request <strong>Quote</strong></div>
+        <button class="btn-order-card" onclick="openModal('Quarter Beef','Meat','🐄')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-meat" data-cat="meat">
+      <div class="product-card-img">🫀</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Meat</span>
+        <h4>Offal</h4>
+        <p>Full range of edible offal for domestic and international markets including heart, liver, kidney and tongue.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">Request <strong>Quote</strong></div>
+        <button class="btn-order-card" onclick="openModal('Offal','Meat','🫀')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-meat" data-cat="meat">
+      <div class="product-card-img">🧊</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Meat</span>
+        <h4>Trim &amp; MDM</h4>
+        <p>Manufacturing beef trim and Mechanically Deboned Meat for the processing, pet food and feedlot industries.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">From <strong>$4/kg</strong></div>
+        <button class="btn-order-card" onclick="openModal('Trim & MDM','Meat','🧊')">Order Now</button>
+      </div>
+    </div>
+    <!-- AGRI -->
+    <div class="product-card cat-agri" data-cat="agri">
+      <div class="product-card-img">🌾</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Agricultural</span>
+        <h4>Yellow Pea Flour</h4>
+        <p>High-protein yellow pea flour for food manufacturing, plant-based applications and industrial processing.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">From <strong>$1.80/kg</strong></div>
+        <button class="btn-order-card" onclick="openModal('Yellow Pea Flour','Agricultural','🌾')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-agri" data-cat="agri">
+      <div class="product-card-img">🌿</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Agricultural</span>
+        <h4>Locust Seed Gum</h4>
+        <p>Premium locust bean gum (E410) for food thickening, stabilising and texture applications in processed foods.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">Request <strong>Quote</strong></div>
+        <button class="btn-order-card" onclick="openModal('Locust Seed Gum','Agricultural','🌿')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-agri" data-cat="agri">
+      <div class="product-card-img">🍎</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Agricultural</span>
+        <h4>Fresh Fruit &amp; Vegetables</h4>
+        <p>Seasonal fresh produce sourced from Australian farms with rapid logistics to preserve freshness and quality.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">Market <strong>Price</strong></div>
+        <button class="btn-order-card" onclick="openModal('Fresh Fruit & Vegetables','Agricultural','🍎')">Order Now</button>
+      </div>
+    </div>
+    <!-- DAIRY -->
+    <div class="product-card cat-dairy" data-cat="dairy">
+      <div class="product-card-img">🧈</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Dairy</span>
+        <h4>Butter Portions</h4>
+        <p>Individual butter portions for hospitality and foodservice. Available salted and unsalted in multiple packaging formats.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">From <strong>$6.50/kg</strong></div>
+        <button class="btn-order-card" onclick="openModal('Butter Portions','Dairy','🧈')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-dairy" data-cat="dairy">
+      <div class="product-card-img">🫙</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Dairy</span>
+        <h4>Butter Blocks</h4>
+        <p>25 kg bulk butter blocks for industrial and manufacturing applications. Consistent fat content and colour profile.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">Request <strong>Quote</strong></div>
+        <button class="btn-order-card" onclick="openModal('Butter Blocks','Dairy','🫙')">Order Now</button>
+      </div>
+    </div>
+    <div class="product-card cat-dairy" data-cat="dairy">
+      <div class="product-card-img">🧀</div>
+      <div class="product-card-body">
+        <span class="product-cat-badge">Dairy</span>
+        <h4>Cheese Products</h4>
+        <p>A broad range of Australian cheeses for retail, export and foodservice including cheddar, mozzarella and specialty varieties.</p>
+      </div>
+      <div class="product-card-footer">
+        <div class="product-price">From <strong>$9/kg</strong></div>
+        <button class="btn-order-card" onclick="openModal('Cheese Products','Dairy','🧀')">Order Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="logistics" id="logistics">
+  <div class="section-tag">Supply Chain</div>
+  <h2 class="section-title">End-to-End Logistics</h2>
+  <p class="section-sub">Real-time shipment visibility, cold-chain management and reliable delivery for every order — domestic and international.</p>
+  <div class="logistics-layout">
+    <div class="logistics-features">
+      <div class="logistics-feature">
+        <div class="logistics-feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="logistics-feature-text">
+          <h4>Refrigerated Road Freight</h4>
+          <p>Temperature-controlled vehicles for domestic cold-chain delivery across all Australian states.</p>
+        </div>
+      </div>
+      <div class="logistics-feature">
+        <div class="logistics-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="logistics-feature-text">
+          <h4>Live Shipment Tracking</h4>
+          <p>Customer portal with real-time GPS tracking, temperature logs and estimated delivery windows.</p>
+        </div>
+      </div>
+      <div class="logistics-feature">
+        <div class="logistics-feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg>
+        </div>
+        <div class="logistics-feature-text">
+          <h4>International Freight</h4>
+          <p>FCL and LCL reefer container bookings via major Australian ports to 30+ destinations worldwide.</p>
+        </div>
+      </div>
+      <div class="logistics-feature">
+        <div class="logistics-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="logistics-feature-text">
+          <h4>Documentation &amp; Compliance</h4>
+          <p>Full export documentation including health certificates, phytosanitary certificates and customs lodgement.</p>
+        </div>
+      </div>
+    </div>
+    <div class="logistics-tracker">
+      <div class="tracker-header">Live Shipment Overview</div>
+      <div class="tracker-shipment">
+        <div class="tracker-ship-id">TRG-2025-0841</div>
+        <div class="tracker-ship-name">Beef Select Cuts — 22MT to Singapore</div>
+        <div class="tracker-steps">
+          <div class="tracker-step">
+            <div class="tracker-step-dot">
+              <div class="tracker-dot done"></div>
+              <div class="tracker-line"></div>
+            </div>
+            <div class="tracker-step-info">
+              <div class="tracker-step-label done">Order Confirmed</div>
+              <div class="tracker-step-date">28 May 2025</div>
+            </div>
+          </div>
+          <div class="tracker-step">
+            <div class="tracker-step-dot">
+              <div class="tracker-dot done"></div>
+              <div class="tracker-line"></div>
+            </div>
+            <div class="tracker-step-info">
+              <div class="tracker-step-label done">Processing &amp; Packaging</div>
+              <div class="tracker-step-date">01 June 2025</div>
+            </div>
+          </div>
+          <div class="tracker-step">
+            <div class="tracker-step-dot">
+              <div class="tracker-dot active"></div>
+              <div class="tracker-line"></div>
+            </div>
+            <div class="tracker-step-info">
+              <div class="tracker-step-label done">Port of Sydney — Loaded</div>
+              <div class="tracker-step-date">03 June 2025</div>
+            </div>
+          </div>
+          <div class="tracker-step">
+            <div class="tracker-step-dot">
+              <div class="tracker-dot pending"></div>
+              <div class="tracker-line"></div>
+            </div>
+            <div class="tracker-step-info">
+              <div class="tracker-step-label">In Transit — Pacific Ocean</div>
+              <div class="tracker-step-date">Est. 10 June 2025</div>
+            </div>
+          </div>
+          <div class="tracker-step">
+            <div class="tracker-step-dot">
+              <div class="tracker-dot pending"></div>
+            </div>
+            <div class="tracker-step-info">
+              <div class="tracker-step-label">Delivered — Singapore</div>
+              <div class="tracker-step-date">Est. 14 June 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPORT -->
+<section class="export-section" id="export">
+  <div class="section-tag">International Trade</div>
+  <h2 class="section-title">Global Export Capabilities</h2>
+  <p class="section-sub">Two Rivers Agri Group manages the full export lifecycle — from contract pricing and compliance through to in-country delivery at your destination.</p>
+  <div class="export-layout">
+    <div class="export-map">
+      <div class="export-map-title">Export Volume by Region</div>
+      <div class="export-regions">
+        <div class="export-region">
+          <div class="export-region-label">East Asia</div>
+          <div class="export-region-bar-wrap"><div class="export-region-bar" style="width:82%"></div></div>
+          <div class="export-region-pct">82%</div>
+        </div>
+        <div class="export-region">
+          <div class="export-region-label">Middle East</div>
+          <div class="export-region-bar-wrap"><div class="export-region-bar" style="width:65%"></div></div>
+          <div class="export-region-pct">65%</div>
+        </div>
+        <div class="export-region">
+          <div class="export-region-label">Southeast Asia</div>
+          <div class="export-region-bar-wrap"><div class="export-region-bar" style="width:58%"></div></div>
+          <div class="export-region-pct">58%</div>
+        </div>
+        <div class="export-region">
+          <div class="export-region-label">Europe</div>
+          <div class="export-region-bar-wrap"><div class="export-region-bar" style="width:40%"></div></div>
+          <div class="export-region-pct">40%</div>
+        </div>
+        <div class="export-region">
+          <div class="export-region-label">North America</div>
+          <div class="export-region-bar-wrap"><div class="export-region-bar" style="width:28%"></div></div>
+          <div class="export-region-pct">28%</div>
+        </div>
+        <div class="export-region">
+          <div class="export-region-label">South Asia</div>
+          <div class="export-region-bar-wrap"><div class="export-region-bar" style="width:20%"></div></div>
+          <div class="export-region-pct">20%</div>
+        </div>
+      </div>
+    </div>
+    <div class="export-features">
+      <div class="export-feat">
+        <div class="export-feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h4>Regulatory Compliance</h4>
+          <p>Full compliance with DAFF export standards, halal certification, and destination-country import regulations.</p>
+        </div>
+      </div>
+      <div class="export-feat">
+        <div class="export-feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <h4>Export Documentation</h4>
+          <p>End-to-end management of commercial invoices, bills of lading, certificates of origin and health certificates.</p>
+        </div>
+      </div>
+      <div class="export-feat">
+        <div class="export-feat-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div>
+          <h4>Pricing &amp; Contract Management</h4>
+          <p>Competitive contract pricing with forward buying options, currency hedging guidance and transparent cost structures.</p>
+        </div>
+      </div>
+      <div class="export-feat">
+        <div class="export-feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h4>In-Country Partners</h4>
+          <p>Established relationships with importers, distributors and customs agents in all major export markets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MANAGEMENT -->
+<section class="projects-section" id="projects">
+  <div class="section-tag">Operations</div>
+  <h2 class="section-title">Project Management<br>Dashboard</h2>
+  <p class="section-sub">Track contracts, coordinate shipments and manage your supply pipeline from a single, transparent operations board.</p>
+  <div class="projects-layout">
+    <div>
+      <div class="projects-board">
+        <div class="board-header">
+          <div class="board-title">Active Contract Pipeline</div>
+          <div class="board-meta">June 2025</div>
+        </div>
+        <div class="board-cols">
+          <div class="board-col col-active">
+            <div class="board-col-header">
+              In Progress <span class="board-col-badge">3</span>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">22MT Beef Cuts — Singapore</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-meat">Meat</span>
+                <span class="board-task-date">14 Jun</span>
+              </div>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">5MT Yellow Pea Flour — Tokyo</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-agri">Agri</span>
+                <span class="board-task-date">18 Jun</span>
+              </div>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">Butter Blocks — Dubai Retail</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-dairy">Dairy</span>
+                <span class="board-task-date">20 Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="board-col col-review">
+            <div class="board-col-header">
+              Under Review <span class="board-col-badge">2</span>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">Full Sets Tender — Hong Kong</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-export">Export</span>
+                <span class="board-task-date">25 Jun</span>
+              </div>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">MDM Supply Agreement — Pet Co.</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-meat">Meat</span>
+                <span class="board-task-date">28 Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="board-col col-complete">
+            <div class="board-col-header">
+              Completed <span class="board-col-badge">4</span>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">Cheese Export — Malaysia</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-dairy">Dairy</span>
+                <span class="board-task-date">30 May</span>
+              </div>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">Fresh Produce — Sydney Metro</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-agri">Agri</span>
+                <span class="board-task-date">28 May</span>
+              </div>
+            </div>
+            <div class="board-task">
+              <div class="board-task-title">Offal Contract Q2 — Korea</div>
+              <div class="board-task-meta">
+                <span class="board-task-tag tag-export">Export</span>
+                <span class="board-task-date">20 May</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="projects-features">
+      <div class="proj-feature">
+        <div class="proj-feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <h4>Contract Milestone Tracking</h4>
+          <p>Set and monitor deadlines across every phase — procurement, processing, freight booking, dispatch and delivery.</p>
+        </div>
+      </div>
+      <div class="proj-feature">
+        <div class="proj-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Team &amp; Supplier Coordination</h4>
+          <p>Assign tasks to internal teams and external suppliers with shared visibility on status and next actions.</p>
+        </div>
+      </div>
+      <div class="proj-feature">
+        <div class="proj-feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <h4>Real-Time Reporting</h4>
+          <p>Instant visibility into contract value, volumes, delivery performance and compliance status across all active orders.</p>
+        </div>
+      </div>
+      <div class="proj-feature">
+        <div class="proj-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <div>
+          <h4>Document Repository</h4>
+          <p>Centralised storage for all contract documents, certificates, shipping records and compliance files per order.</p>
+        </div>
+      </div>
+      <div class="proj-feature">
+        <div class="proj-feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <h4>Automated Alerts</h4>
+          <p>Email and SMS notifications for approaching deadlines, shipment status changes and document expiry reminders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+  <div class="order-layout">
+    <div class="order-info">
+      <div class="section-tag">Online Orders</div>
+      <h2 class="section-title">Place Your Order</h2>
+      <p>Submit your product enquiry or purchase order directly through our platform. Our team reviews every submission within one business day and will contact you with pricing, availability and logistics options.</p>
+      <div class="order-steps">
+        <div class="order-step">
+          <div class="order-step-num">1</div>
+          <div class="order-step-text">
+            <h5>Submit Your Enquiry</h5>
+            <p>Fill in your product requirements and preferred delivery details.</p>
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="order-step-num">2</div>
+          <div class="order-step-text">
+            <h5>Receive a Quote</h5>
+            <p>Our team prepares a competitive quote within 24 hours.</p>
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="order-step-num">3</div>
+          <div class="order-step-text">
+            <h5>Confirm &amp; Dispatch</h5>
+            <p>Accept the terms and we handle everything through to delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="order-form-wrap">
+      <div class="order-form-head">
+        <h3>Order Enquiry Form</h3>
+        <p>All fields marked * are required</p>
+      </div>
+      <div class="order-form" id="main-order-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Company / Organisation *</label>
+          <input type="text" id="company" placeholder="ABC Trading Co." />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" placeholder="+61 400 000 000" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Category *</label>
+            <select id="cat">
+              <option value="">Select category</option>
+              <option>Meat Products</option>
+              <option>Agricultural Products</option>
+              <option>Dairy Products</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Delivery Type *</label>
+            <select id="delivery">
+              <option value="">Select type</option>
+              <option>Domestic Delivery</option>
+              <option>International Export</option>
+              <option>Ex-Works / Pickup</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Product Requirements &amp; Volume *</label>
+          <textarea id="requirements" placeholder="e.g. 5MT Select Beef Cuts, chilled, for delivery to Sydney, NSW"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Destination Country / Port</label>
+          <input type="text" id="destination" placeholder="e.g. Singapore (Port of Tanjong Pagar)" />
+        </div>
+        <button class="form-submit" onclick="submitOrder()">Submit Order Enquiry →</button>
+        <p class="form-note">By submitting this form you agree to be contacted by Two Rivers Agri Group. Your data is handled in accordance with Australian privacy law.</p>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Enquiry Received!</h3>
+        <p>Thank you. Our team will review your order and contact you within one business day with a full quote and logistics proposal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+        <div style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:4px;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3 L4 8 L4 16 L12 21 L20 16 L20 8 Z"/><path d="M12 3 L12 21"/><path d="M4 8 L20 16"/><path d="M20 8 L4 16"/></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:16px;font-weight:600;color:#fff">Two Rivers Agri Group</div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35)">Est. 2019</div>
+        </div>
+      </div>
+      <p>Premium agricultural trading, logistics and export services for domestic and international markets. Based in Sydney, Australia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#products">Meat Products</a>
+      <a href="#products">Agricultural Products</a>
+      <a href="#products">Dairy Products</a>
+      <a href="#products">Pet Food &amp; Feedlot</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#logistics">Logistics</a>
+      <a href="#export">Export Management</a>
+      <a href="#projects">Project Dashboard</a>
+      <a href="#order">Online Orders</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">Level 2, 66 Hunter Street</a>
+      <a href="#">Sydney NSW 2000</a>
+      <a href="tel:+61408308908">+61 408 308 908</a>
+      <a href="mailto:info@tworiversagrigroup.com">info@tworiversagrigroup.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Two Rivers Agri Group Pty Ltd. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Trade</a>
+      <a href="#">Export Compliance</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Quick Order</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-product-info">
+        <div class="modal-product-emoji" id="modal-emoji">🥩</div>
+        <div>
+          <div class="modal-product-name" id="modal-product-name">Select Cuts</div>
+          <div class="modal-product-cat" id="modal-product-cat">Meat Products</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="m-name" placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label>Company *</label>
+          <input type="text" id="m-company" placeholder="Company name" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" id="m-email" placeholder="you@company.com" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quantity (kg or MT)</label>
+          <input type="text" id="m-qty" placeholder="e.g. 500kg" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Type</label>
+          <select id="m-delivery">
+            <option>Domestic Delivery</option>
+            <option>International Export</option>
+            <option>Ex-Works / Pickup</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="m-notes" placeholder="Specifications, destination, preferred timing..." style="min-height:70px"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitModal()">Send Enquiry →</button>
+      <p class="form-note">Our team will respond within one business day.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  Enquiry submitted! We'll be in touch within 24 hours.
+</div>
+
+<script>
+  // NAV SCROLL
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // PRODUCT FILTERS
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // MODAL
+  function openModal(name, cat, emoji) {
+    document.getElementById('modal-product-name').textContent = name;
+    document.getElementById('modal-product-cat').textContent = cat + ' Products';
+    document.getElementById('modal-emoji').textContent = emoji;
+    document.getElementById('order-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('order-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('order-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // MODAL SUBMIT
+  function submitModal() {
+    const name = document.getElementById('m-name').value.trim();
+    const email = document.getElementById('m-email').value.trim();
+    if (!name || !email) { alert('Please provide your name and email.'); return; }
+    closeModal();
+    showToast();
+  }
+
+  // MAIN FORM SUBMIT
+  function submitOrder() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const cat = document.getElementById('cat').value;
+    const delivery = document.getElementById('delivery').value;
+    const req = document.getElementById('requirements').value.trim();
+    if (!fname || !email || !cat || !delivery || !req) {
+      alert('Please fill in all required fields.'); return;
+    }
+    document.getElementById('main-order-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    showToast();
+  }
+
+  // TOAST
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4500);
+  }
+
+  // SMOOTH NAV ACTIVE
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navAs = document.querySelectorAll('.nav-links a:not(.btn-nav)');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    navAs.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>
